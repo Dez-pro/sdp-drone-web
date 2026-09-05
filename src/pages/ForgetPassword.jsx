@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
+import emailjs from "@emailjs/browser";
 import { useAppContext } from "../context/AppContext";
-
-const RESET_SENT_MESSAGE =
-  "Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé.";
 
 const ForgetPassword = () => {
   const [email, setEmail] = useState("");
@@ -22,11 +20,25 @@ const ForgetPassword = () => {
       const res = await api.post("/api/user/forgetpassword", { email });
 
       if (!res.success) {
-        throw new Error(res.message || "Password reset request failed");
+        showError(res.message || "Erreur lors de l'envoi du mail");
+        setLoading(false);
+        return;
       }
 
-      setMessage(RESET_SENT_MESSAGE);
-      showSuccess(RESET_SENT_MESSAGE);
+      const token = res.token; // token reçu du backend
+      const resetUrl =`${import.meta.env.VITE_FRONTEND_URL}/resetpassword/${token}`;
+
+      // Envoi via EmailJS
+      const templateParams = { email, link: resetUrl };
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        templateParams,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      setMessage("Un lien de réinitialisation a été envoyé à votre email.");
+      showSuccess("Email envoyé avec succès !");
     } catch (err) {
       console.error(err);
       showError("Erreur serveur");

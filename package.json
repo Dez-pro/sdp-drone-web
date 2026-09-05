@@ -10,11 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@tailwindcss/vite": "^4.1.12",
     "aos": "^2.3.4",
     "chart.js": "^4.5.0",
     "lucide": "^0.542.0",
     "lucide-react": "^0.542.0",
+    "node-fetch": "^3.3.2",
     "powerbi-client": "^2.23.1",
     "powerbi-client-react": "^2.0.0",
     "react": "^19.1.1",

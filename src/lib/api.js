@@ -1,10 +1,4 @@
-const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-
-if (!rawApiBaseUrl) {
-  throw new Error("Missing required VITE_API_BASE_URL environment variable.");
-}
-
-export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, "");
+export const API_BASE_URL = "https://snedai-backend.onrender.com";
 
 function buildHeaders(initHeaders = {}) {
   const headers = new Headers(initHeaders);
